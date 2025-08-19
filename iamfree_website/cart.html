@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - I AM FREE</title>
+    
+    <!-- AdminLTE CSS local -->
+    <link rel="stylesheet" href="adminlte/src/html/public/css/adminlte.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/logo_iaf.png" alt="I AM FREE" height="40">
+            </a>
+            
+            <!-- Toggle button for mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Coleções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#sobre">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contato">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#conta">Minha Conta</a>
+                    </li>
+                </ul>
+                
+                <!-- Icons -->
+                <div class="navbar-nav">
+                    <a class="nav-link" href="#" id="searchBtn"><i class="fas fa-search"></i></a>
+                    <a class="nav-link active" href="cart.html" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge bg-dark rounded-pill" id="cartCount">0</span>
+                    </a>
+                    <a class="nav-link" href="#"><i class="fas fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Header do Carrinho -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h1 class="display-4 mb-3">Meu Carrinho</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                                <li class="breadcrumb-item"><a href="catalog.html">Coleções</a></li>
+                                <li class="breadcrumb-item active">Carrinho</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conteúdo do Carrinho -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- AdminLTE Card Component -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                    Itens no Carrinho
+                                </h3>
+                                <div class="card-tools">
+                                    <span class="badge badge-info" id="itemCount">0 itens</span>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div id="cartItems">
+                                    <!-- Carrinho vazio -->
+                                    <div class="empty-cart text-center py-5" id="emptyCart">
+                                        <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                                        <h4>Seu carrinho está vazio</h4>
+                                        <p class="text-muted">Adicione produtos incríveis da nossa coleção!</p>
+                                        <a href="catalog.html" class="btn btn-dark btn-lg">
+                                            <i class="fas fa-arrow-left me-2"></i>Continuar Comprando
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <!-- AdminLTE Info Box -->
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-dark">
+                                <i class="fas fa-calculator"></i>
+                            </span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Subtotal</span>
+                                <span class="info-box-number" id="subtotal">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <!-- AdminLTE Card para Resumo -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Resumo do Pedido</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Subtotal:</span>
+                                    <span id="summarySubtotal">R$ 0,00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Frete:</span>
+                                    <span id="shipping">Grátis</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <strong>Total:</strong>
+                                    <strong id="total">R$ 0,00</strong>
+                                </div>
+                                
+                                <!-- Cupom de Desconto -->
+                                <div class="mb-3">
+                                    <label for="couponCode" class="form-label">Cupom de Desconto</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="couponCode" placeholder="Digite o cupom">
+                                        <button class="btn btn-outline-dark" type="button" id="applyCoupon">
+                                            Aplicar
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-dark btn-lg w-100 mb-2" id="checkoutBtn" disabled>
+                                    <i class="fas fa-credit-card me-2"></i>Finalizar Compra
+                                </button>
+                                
+                                <a href="catalog.html" class="btn btn-outline-dark w-100">
+                                    <i class="fas fa-arrow-left me-2"></i>Continuar Comprando
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- AdminLTE Small Box -->
+                        <div class="small-box bg-dark">
+                            <div class="inner">
+                                <h3 id="totalItems">0</h3>
+                                <p>Itens no Carrinho</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos Relacionados -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Você também pode gostar</h2>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <img src="assets/images/instagram_model_6.jpeg" class="card-img-top" alt="Produto Relacionado">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Camiseta Streetwear Black</h5>
+                                <p class="card-text">R$ 89,90</p>
+                                <button class="btn btn-dark add-to-cart-related" data-id="1" data-name="Camiseta Streetwear Black" data-price="89.90" data-image="assets/images/product_1.jpg">
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <img src="assets/images/instagram_model_7.jpeg" class="card-img-top" alt="Produto Relacionado">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Camiseta Streetwear White</h5>
+                                <p class="card-text">R$ 89,90</p>
+                                <button class="btn btn-dark add-to-cart-related" data-id="2" data-name="Camiseta Streetwear White" data-price="89.90" data-image="assets/images/product_2.jpg">
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <img src="assets/images/instagram_model_1.jpeg" class="card-img-top" alt="Produto Relacionado">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Camiseta Distorted</h5>
+                                <p class="card-text">R$ 99,90</p>
+                                <button class="btn btn-dark add-to-cart-related" data-id="3" data-name="Camiseta Distorted" data-price="99.90" data-image="assets/images/product_3.jpg">
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <img src="assets/images/moletomlove.jpg" class="card-img-top" alt="Produto Relacionado">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Camiseta Ski White</h5>
+                                <p class="card-text">R$ 94,90</p>
+                                <button class="btn btn-dark add-to-cart-related" data-id="4" data-name="Camiseta Ski White" data-price="94.90" data-image="assets/images/product_4.jpg">
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <img src="assets/images/logo_iaf.png" alt="I AM FREE" height="60" class="mb-3">
+                    <div class="footer-links mb-3">
+                        <a href="index.html#sobre" class="text-white me-3">Sobre</a>
+                        <a href="index.html#contato" class="text-white me-3">Contato</a>
+                        <a href="#" class="text-white">Políticas</a>
+                    </div>
+                    <div class="social-links mb-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p class="mb-0">I AM FREE – Liberte-se através da moda.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE JS local -->
+    <script src="adminlte/src/html/public/js/adminlte.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>
+
+
+    <!-- Modal de Confirmação -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalLabel">Confirmar Ação</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody">
+                    <!-- Conteúdo será inserido dinamicamente -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmAction">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
